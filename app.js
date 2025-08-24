@@ -1,4 +1,5 @@
 const express = require('express')
+const cors = require('cors')
 
 const { version } = require('./package.json')
 global.AO_VERSION = version
@@ -22,6 +23,7 @@ function enableCORS(req, res, next) {
 
 module.exports = (function app() {
   const app = express()
+  app.use(cors());
 
   app.set('case sensitive routing', false)
   app.set('jsonp callback name', 'callback')
